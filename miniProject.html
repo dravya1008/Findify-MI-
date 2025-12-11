@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Findify </title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="static/miniProject.css"/>
+
+</head>
+
+<body>
+
+  <!-- Splash screen -->
+  <div id="splash">
+    <img src="https://fuelmade.com/cdn/shop/files/Findify_logo.jpg?v=1710532279" alt="Findify Logo" />
+  </div>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="nav-left">
+      <ul>
+        <li><a href="#" id="nav-home">Home</a></li>
+        <li><a href="#" id="nav-projects">Projects</a></li>
+         <li><a href="#" id ="nav-contest">Contest</a><li></li>
+         <li><a href="#" id="nav-about">About</a></li>
+        <li><a href="#" id="nav-contact">Contact Us</a></li>
+      </ul>
+    </div>
+
+    <div class="icon-bar">
+      <div class="icon" id="search-btn"><i class="fas fa-search"></i></div>
+      <div class="icon" id="home-btn"><i class="fas fa-house"></i></div>
+      <div class="icon" id="like-btn"><i class="far fa-heart"></i></div>
+      <div class="icon" id="profile-btn"><i class="far fa-user"></i></div>
+      <div class="icon" id="msg-btn"><i class="far fa-message"></i></div>
+    </div>
+  </nav>
+
+  <!-- Search bar -->
+  <div class="search-bar" id="search-bar">
+    <input type="text" placeholder="Search user ID or name...">
+  </div>
+
+  <!-- Profile Sidebar -->
+  <div class="sidebar" id="profile-sidebar">
+    <span class="close-btn" data-close="profile-sidebar">&times;</span>
+    <h2>Your Profile</h2>
+    <div class="profile-photo"></div>
+    <div class="profile-section">
+    
+
+      <div class="profile-info"><strong>Email:</strong> user@example.com</div>
+      <div class="profile-info"><strong>Phone:</strong> +91 9876543210</div>
+      <div class="profile-info"><strong>Skills:</strong> HTML, CSS, JS</div>
+      <div class="profile-info"><strong>Projects:</strong> Findify UI, Portfolio site</div>
+      <div class="profile-info"><strong>Interests:</strong> Web Dev, Design</div>
+      <div class="profile-info"><strong>About:</strong> I love building creative things!</div>
+    </div>
+
+    <div class="dashboard-section">
+      <h3>Dashboard</h3>
+      <div class="dashboard-card">
+        <p><strong>Teams Joined:</strong> 3</p>
+        <p><strong>Ongoing Projects:</strong> 2</p>
+        <p><strong>Upcoming Events:</strong> 5</p>
+      </div>
+      <div class="dashboard-card">
+        <h4>Recent Achievements</h4>
+        <ul>
+          <li>🏆 Winner - Webathon 2025</li>
+          <li>💡 Finalist - HackHive Challenge</li>
+        </ul>
+      </div>
+      <div class="dashboard-card">
+        <h4>Quick Actions</h4>
+        <button onclick="alert('Redirecting to create new project...')">+ Create Project</button>
+        <button onclick="alert('Opening team invites...')">View Invites</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Likes/Invites Sidebar -->
+  <div class="sidebar" id="like-sidebar">
+    <span class="close-btn" data-close="like-sidebar">&times;</span>
+    <h2>Invitations</h2>
+    <div id="invite-list">
+      <div class="invite-card">
+        <p><strong>Team Request:</strong> John Doe wants to collaborate with you!</p>
+        <button>Accept</button> <button style="background:#999;">Decline</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Home Section -->
+ <section id="home" class="page-section">
+  <div class="home-content">
+    <h1>Welcome to Findify</h1>
+    <p>Your favorite place to explore creative contests and connect with others.</p>
+    <img src="static/FindifyHomeBackground.avif" alt="Findify banner" class="home-image">
+  </div>
+</section>
+  <!-- New Project Feed Section -->
+  <section id="projects" class="page-section">
+    <h1>Explore Projects</h1>
+    <div class="project-feed" id="project-feed"></div>
+  </section>
+  <!-- ===== CONTEST SECTION ===== -->
+<section id="contest" class="page-section" style="display:none">
+
+  <h2 class="section-title">Upcoming Contests</h2>
+
+  <div class="contest-container">
+
+    <!-- Contest Card 1 -->
+    <div class="contest-card">
+      <h3>Technical Coding Contest</h3>
+      <p>Test your coding skills & win prizes.</p>
+      <p><strong>Date:</strong> 25 November 2025</p>
+      <button class="register-btn" onclick="openForm('Technical Coding Contest')">Register Now</button>
+    </div>
+
+    <!-- Contest Card 2 -->
+    <div class="contest-card">
+      <h3>Written Aptitude Challenge</h3>
+      <p>Check your logical & analytical ability.</p>
+      <p><strong>Date:</strong> 30 November 2025</p>
+      <button class="register-btn" onclick="openForm('Written Aptitude Challenge')">Register Now</button>
+    </div>
+
+  </div>
+</section>
+<!-- ===== REGISTRATION POPUP FORM ===== -->
+<div id="registerForm" class="form-popup">
+  <div class="form-content">
+      <span class="close-btn" onclick="closeForm()">&times;</span>
+      <h2>Contest Registration</h2>
+
+    <form action="/register_contest" method="POST" onsubmit="saveTab()">
+
+
+          <label>Full Name:</label>
+          <input type="text" name="name" required>
+
+          <label>Email Address:</label>
+          <input type="email" name="email" required>
+
+          <label>Select Contest:</label>
+          <select id="contestSelect" name="contest_name"></select>
+
+          <button type="submit" class="submit-btn">Submit</button>
+      </form>
+  </div>
+</div>
+
+
+
+
+
+  <!-- About Section -->
+  <section id="about" class="page-section">
+    <h1>About Findify</h1>
+    <p>Findify is a creative hub connecting innovators through contests and projects.<br>
+       Build your profile, join challenges, and grow your network!</p>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="page-section">
+    <h1>Contact Us</h1>
+    <p>Email: support@findify.com<br>Phone: +91 99988 77766</p>
+      
+  
+    <p>Follow us on social media to stay connected:</p>
+    <div class="social-media">
+      <a href="https://www.instagram.com/" target="_blank">Instagram</a> |
+      <a href="https://www.facebook.com/" target="_blank">Facebook</a> |
+      <a href="https://www.linkedin.com/" target="_blank">LinkedIn</a> |
+      <a href="https://twitter.com/" target="_blank">Twitter</a> |
+      <a href="https://github.com/" target="_blank">GitHub</a>
+    </div>
+  
+  </section>
+
+  <!-- Messages Page -->
+  <div class="messages-container" id="messages-page">
+    <div class="chat-box"> 
+      <div class="msg">Hey there!</div>
+      <div class="msg self">Hi! How are you?</div>
+      <div class="msg">Want to join my project team?</div>
+      <div class="msg self">Sure, sounds fun!</div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© Design by <strong>Dravya Jain, Chetna Bhardwaj,Harshita</strong></p>
+  </footer>
+  <script src="static/miniProject.js"></script>
+
+</body>
+</html>
+
+
+
